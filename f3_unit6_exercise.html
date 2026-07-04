@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fun English Class! — Unit 6 Exercise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --peach:   #f9a56a;
+    --peach-bg:#fff4ed;
+    --purple:  #a855f7;
+    --purple-bg:#f5f0ff;
+    --purple-soft:#e9d5ff;
+    --green:   #65c74a;
+    --green-bg:#f2fbee;
+    --green-soft:#d4f0c8;
+    --orange:  #f97316;
+    --blue:    #4a8ff9;
+    --ink:     #1e1b2e;
+    --muted:   #6b6880;
+    --white:   #ffffff;
+    --card-shadow: 0 4px 18px rgba(30,27,46,0.09);
+    --radius: 18px;
+    --ok:  #22c55e;
+    --err: #ef4444;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(160deg, #fff4ed 0%, #f5f0ff 50%, #f2fbee 100%);
+    color: var(--ink);
+    min-height: 100vh;
+    padding-bottom: 100px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #f97316 0%, #a855f7 60%, #65c74a 100%);
+    color: #fff;
+    text-align: center;
+    padding: 52px 24px 44px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "⭐ 🕐 ✏️";
+    font-size: 2.8rem;
+    display: block;
+    margin-bottom: 14px;
+    letter-spacing: 12px;
+  }
+  .hero h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    letter-spacing: 0.01em;
+    text-shadow: 0 3px 0 rgba(0,0,0,0.18);
+    line-height: 1.15;
+  }
+  .hero p {
+    margin-top: 10px;
+    font-size: 1.05rem;
+    opacity: 0.92;
+    font-weight: 600;
+  }
+  .parts-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+  }
+  .part-badge {
+    background: rgba(255,255,255,0.22);
+    border: 2px solid rgba(255,255,255,0.5);
+    border-radius: 40px;
+    padding: 7px 18px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── WRAP ── */
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 18px; }
+
+  /* ── NAME CARD ── */
+  .name-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--card-shadow);
+    padding: 22px 26px;
+    margin: 34px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    border-left: 6px solid var(--orange);
+  }
+  .name-card .icon { font-size: 2rem; }
+  .name-card label {
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--orange);
+  }
+  .name-card input {
+    flex: 1;
+    min-width: 200px;
+    border: none;
+    border-bottom: 3px solid var(--peach);
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 6px 4px;
+    color: var(--ink);
+    background: transparent;
+  }
+  .name-card input:focus { outline: none; border-bottom-color: var(--orange); }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 44px 0 6px;
+    padding: 20px 24px;
+    border-radius: var(--radius);
+    color: #fff;
+  }
+  .section-header.peach  { background: linear-gradient(90deg, var(--orange), var(--peach)); }
+  .section-header.purple { background: linear-gradient(90deg, var(--purple), #c084fc); }
+  .section-header.green  { background: linear-gradient(90deg, #16a34a, var(--green)); }
+  .section-header .sec-icon { font-size: 2.2rem; }
+  .section-header h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.55rem;
+    line-height: 1.1;
+  }
+  .section-header p { font-size: 0.9rem; opacity: 0.92; font-weight: 600; margin-top: 3px; }
+  .q-count {
+    margin-left: auto;
+    background: rgba(255,255,255,0.25);
+    border-radius: 30px;
+    padding: 5px 14px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--card-shadow);
+    padding: 22px 22px 18px;
+    margin: 14px 0;
+    border-top: 4px solid transparent;
+    transition: border-color 0.2s;
+    position: relative;
+  }
+  .q-card.peach-border  { border-top-color: var(--orange); }
+  .q-card.purple-border { border-top-color: var(--purple); }
+  .q-card.green-border  { border-top-color: var(--green); }
+
+  .q-num {
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .q-type-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    border-radius: 20px;
+    padding: 2px 10px;
+    margin-bottom: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .tag-mc  { background: #e0f2fe; color: #0369a1; }
+  .tag-fill{ background: #fef9c3; color: #a16207; }
+  .tag-match{ background: #fce7f3; color: #9d174d; }
+
+  .q-text {
+    font-size: 1.06rem;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+
+  /* ── MULTIPLE CHOICE ── */
+  .mc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media(max-width:520px){ .mc-grid { grid-template-columns: 1fr; } }
+  .mc-btn {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.97rem;
+    font-weight: 700;
+    border: 2.5px solid #e5e7eb;
+    background: #f9fafb;
+    border-radius: 12px;
+    padding: 12px 14px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .mc-btn .opt-letter {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #e5e7eb;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.82rem; font-weight: 900;
+    transition: background 0.15s;
+  }
+  .mc-btn:hover { border-color: var(--blue); transform: translateY(-1px); }
+  .mc-btn:hover .opt-letter { background: var(--blue); color: #fff; }
+  .mc-btn.selected { border-color: var(--blue); background: #eff6ff; }
+  .mc-btn.selected .opt-letter { background: var(--blue); color: #fff; }
+  .mc-btn.correct { border-color: var(--ok); background: #f0fdf4; }
+  .mc-btn.correct .opt-letter { background: var(--ok); color: #fff; }
+  .mc-btn.incorrect { border-color: var(--err); background: #fef2f2; }
+  .mc-btn.incorrect .opt-letter { background: var(--err); color: #fff; }
+
+  /* ── FILL IN ── */
+  .fill-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .fill-input {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-bottom: 3px solid #d1d5db;
+    background: transparent;
+    padding: 5px 8px;
+    color: var(--ink);
+    width: 160px;
+    transition: border-color 0.2s;
+  }
+  .fill-input:focus { outline: none; border-bottom-color: var(--orange); }
+  .fill-input.correct { border-bottom-color: var(--ok); background: #f0fdf4; border-radius: 6px 6px 0 0; }
+  .fill-input.incorrect { border-bottom-color: var(--err); background: #fef2f2; border-radius: 6px 6px 0 0; }
+  .fill-input.wide { width: 220px; }
+
+  /* ── MATCHING ── */
+  .match-container { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+  .match-col { flex: 1; min-width: 140px; }
+  .match-col h4 { font-size: 0.8rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 8px; }
+  .match-item {
+    background: #f3f4f6;
+    border: 2.5px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .match-item:hover { border-color: var(--purple); transform: translateY(-1px); }
+  .match-item.selected { border-color: var(--purple); background: var(--purple-soft); color: var(--purple); }
+  .match-item.matched  { border-color: var(--ok); background: #f0fdf4; color: #15803d; cursor: default; }
+  .match-item.wrong    { border-color: var(--err); background: #fef2f2; color: var(--err); }
+  .match-connector { display: none; } /* hidden — matching handled by click logic */
+  .match-pairs { display: flex; flex-direction: column; gap: 10px; }
+  .match-pair-row { display: flex; gap: 10px; align-items: center; }
+  .match-left {
+    flex: 1;
+    background: #f3f4f6;
+    border: 2.5px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .match-right {
+    flex: 1;
+    min-height: 44px;
+    border: 2.5px dashed #d1d5db;
+    border-radius: 12px;
+    padding: 8px 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--muted);
+    display: flex; align-items: center;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .match-right.filled { border-style: solid; border-color: var(--purple); background: var(--purple-bg); color: var(--ink); }
+  .match-right.correct-match { border-color: var(--ok); background: #f0fdf4; color: #15803d; }
+  .match-right.wrong-match   { border-color: var(--err); background: #fef2f2; color: var(--err); }
+  .match-bank { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .match-bank-item {
+    background: var(--purple-soft);
+    border: 2.5px solid var(--purple);
+    border-radius: 10px;
+    padding: 7px 14px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--purple);
+  }
+  .match-bank-item:hover { background: var(--purple); color: #fff; }
+  .match-bank-item.used { opacity: 0.35; pointer-events: none; }
+
+  /* ── CLOCK SVG ── */
+  .clock-wrap { text-align: center; margin: 12px 0 16px; }
+  .clock-svg { width: 120px; height: 120px; }
+
+  /* ── REVEAL ── */
+  .reveal {
+    display: none;
+    margin-top: 10px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--orange);
+  }
+  .reveal.show { display: block; }
+  .reveal.ok-color { color: var(--ok); }
+
+  /* ── FEEDBACK BADGE ── */
+  .fb { display: none; font-size: 1.2rem; position: absolute; top: 14px; right: 16px; }
+  .fb.show { display: block; }
+
+  /* ── SCORE PANEL ── */
+  .panel {
+    position: sticky;
+    bottom: 16px;
+    margin-top: 50px;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 20px;
+    padding: 20px 24px;
+    box-shadow: 0 12px 40px rgba(30,27,46,0.35);
+  }
+  .panel-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .score-display { font-family: 'Fredoka One', cursive; font-size: 1.7rem; }
+  .score-display span { color: var(--peach); }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-check {
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.95rem;
+    background: transparent; color: #fff;
+    border: 2.5px solid rgba(255,255,255,0.35);
+    border-radius: 12px; padding: 12px 20px; cursor: pointer;
+  }
+  .btn-check:hover { border-color: #fff; }
+  .btn-submit {
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.95rem;
+    background: var(--orange); color: #fff;
+    border: none; border-radius: 12px; padding: 12px 22px; cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .btn-submit:hover { transform: translateY(-1px); background: #ea6100; }
+  .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .panel-note { font-size: 0.8rem; color: rgba(255,255,255,0.55); margin-top: 10px; }
+  .submit-status { display: none; margin-top: 10px; font-weight: 700; font-size: 0.9rem; }
+  .submit-status.show { display: block; }
+  .submit-status.ok  { color: #86efac; }
+  .submit-status.err { color: #fca5a5; }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap { margin-top: 12px; }
+  .progress-label { font-size: 0.78rem; color: rgba(255,255,255,0.55); margin-bottom: 5px; }
+  .progress-bar { background: rgba(255,255,255,0.12); border-radius: 10px; height: 8px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--orange), var(--purple), var(--green)); border-radius: 10px; transition: width 0.4s ease; width: 0%; }
+
+  footer { text-align: center; font-size: 0.8rem; color: var(--muted); font-weight: 700; margin-top: 60px; padding-bottom: 20px; }
+
+  @media(max-width:560px){
+    .panel-top { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Fun English Class! 🌟<br>Unit 6 — Big Exercise</h1>
+  <p>Daily Routines · Telling the Time · The /oy/ Sound</p>
+  <div class="parts-row">
+    <span class="part-badge">⭐ Part 1: Grammar</span>
+    <span class="part-badge">🕐 Part 2: Time</span>
+    <span class="part-badge">✏️ Part 3: Spelling</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- NAME -->
+  <div class="name-card">
+    <span class="icon">👤</span>
+    <label for="studentName">Your Name:</label>
+    <input type="text" id="studentName" placeholder="Type your full name here…" autocomplete="name">
+  </div>
+
+  <!-- ======================= PART 1 ======================= -->
+  <div class="section-header peach">
+    <span class="sec-icon">⭐</span>
+    <div>
+      <h2>Part 1 — Daily Routines & Grammar</h2>
+      <p>Present Simple · The "Super S" Rule · Do / Does questions</p>
+    </div>
+    <span class="q-count">Q 1–12</span>
+  </div>
+
+  <!-- Q1 MC -->
+  <div class="q-card peach-border" id="q1">
+    <div class="q-num">Question 1</div>
+    <span class="q-type-tag tag-mc">Multiple Choice</span>
+    <div class="q-text">Which sentence is correct?</div>
+    <div class="mc-grid" data-answer="b">
+      <button class="mc-btn" data-value="a"><span class="opt-letter">A</span> She play football every day.</button>
+      <button class="mc-btn" data-value="b"><span class="opt-letter">B</span> She plays football every day.</button>
+      <button class="mc-btn" data-value="c"><span class="opt-letter">C</span> She playing football every day.</button>
+      <button class="mc-btn" data-value="d"><span class="opt-letter">D</span> She do play football every day.</button>
+    </div>
+    <div class="reveal" id="r1">✅ Answer: B — He/She/It needs the "Super S" → <em>plays</em></div>
+    <span class="fb" id="fb1"></span>
+  </div>
+
+  <!-- Q2 MC -->
+  <div class="q-card peach-border" id="q2">
+    <div class="q-num">Question 2</div>
+    <span class="q-type-tag tag-mc">Multiple Choice</span>
+    <div class="q-text">Tom ___ the bus every morning. Which is correct?</div>
+    <div class="mc-grid" data-answer="c">
+      <button class="mc-btn" data-value="a"><span class="opt-letter">A</span> catch</button>
+      <button class="mc-btn" data-value="b"><span class="opt-letter">B</span> catcher</button>
+      <button class="mc-btn" data-value="c"><span class="opt-letter">C</span> catches</button>
+      <button class="mc-btn" data-value="d"><span class="opt-letter">D</span> catchs</button>
+    </div>
+    <div class="reveal" id="r2">✅ Answer: C — <em>catch</em> ends in -tch → add <strong>es</strong> for He/She/It</div>
+    <span class="fb" id="fb2"></span>
+  </div>
+
+  <!-- Q3 MC -->
+  <div class="q-card peach-border" id="q3">
+    <div class="q-num">Question 3</div>
+    <span class="q-type-tag tag-mc">Multiple Choice</span>
+    <div class="q-text">"Does she ___ her teeth every night?" — Which verb form is correct?</div>
+    <div class="mc-grid" data-answer="a">
+      <button class="mc-btn" data-value="a"><span class="opt-letter">A</span> brush</button>
+      <button class="mc-btn" data-value="b"><span class="opt-letter">B</span> brushes</button>
+      <button class="mc-btn" data-value="c"><span class="opt-letter">C</span> brushing</button>
+      <button class="mc-btn" data-value="d"><span class="opt-letter">D</span> brushed</button>
+    </div>
+    <div class="reveal" id="r3">✅ Answer: A — After <em>Does</em>, always use the base verb: <em>brush</em></div>
+    <span class="fb" id="fb3"></span>
+  </div>
+
+  <!-- Q4 MC -->
+  <div class="q-card peach-border" id="q4">
+    <div class="q-num">Question 4</div>
+    <span class="q-type-tag tag-mc">Multiple Choice</span>
+    <div class="q-text">He ___ breakfast at 7 o'clock. He ___ eggs and toast.</div>
+    <div class="mc-grid" data-answer="b">
+      <button class="mc-btn" data-value="a"><span class="opt-letter">A</span> have / eat</button>
+      <button class="mc-btn" data-value="b"><span class="opt-letter">B</span> has / eats</button>
+      <button class="mc-btn" data-value="c"><span class="opt-letter">C</span> has / eat</button>
+      <button class="mc-btn" data-value="d"><span class="opt-letter">D</span> have / eats</button>
+    </div>
+    <div class="reveal" id="r4">✅ Answer: B — He/She/It → <em>has</em> and <em>eats</em></div>
+    <span class="fb" id="fb4"></span>
+  </div>
+
+  <!-- Q5 MC -->
+  <div class="q-card peach-border" id="q5">
+    <div class="q-num">Question 5</div>
+    <span class="q-type-tag tag-mc">Multiple Choice</span>
+    <div class="q-text">Look at the verb: <strong>press</strong>. What is the correct form for He/She/It?</div>
+    <div class="mc-grid" data-answer="c">
+      <button class="mc-btn" data-value="a"><span class="opt-letter">A</span> presss</button>
+      <button class="mc-btn" data-value="b"><span class="opt-letter">B</span> preses</button>
+      <button class="mc-btn" data-value="c"><span class="opt-letter">C</span> presses</button>
+      <button class="mc-btn" data-value="d"><span class="opt-letter">D</span> pressing</button>
+    </div>
+    <div class="reveal" id="r5">✅ Answer: C — <em>press</em> ends in -ss → add <strong>es</strong> → <em>presses</em></div>
+    <span class="fb" id="fb5"></span>
+  </div>
+
+  <!-- Q6 MC -->
+  <div class="q-card peach-border" id="q6">
+    <div class="q-num">Question 6</div>
+    <span class="q-type-tag tag-mc">Multiple Choice</span>
+    <div class="q-text">Sarah doesn't ___ the train. She ___ her bike to school.</div>
+    <div class="mc-grid" data-answer="d">
+      <button class="mc-btn" data-value="a"><span class="opt-letter">A</span> catches / rides</button>
+      <button class="mc-btn" data-value="b"><span class="opt-letter">B</span> catch / ride</button>
+      <button class="mc-btn" data-value="c"><span class="opt-letter">C</span> catches / ride</button>
+      <button class="mc-btn" data-value="d"><span class="opt-letter">D</span> catch / rides</button>
+    </div>
+    <div class="reveal" id="r6">✅ Answer: D — After <em>doesn't</em> use base verb (<em>catch</em>); She → <em>rides</em></div>
+    <span class="fb" id="fb6"></span>
+  </div>
+
+  <!-- Q7 FILL -->
+  <div class="q-card peach-border" id="q7">
+    <div class="q-num">Question 7</div>
+    <span class="q-type-tag tag-fill">Fill in</span>
+    <div class="q-text">Complete the question: "___ she get up early?" and the answer: "Yes, she ___."</div>
+    <div style="display:flex; flex-direction:column; gap:12px; margin-top:6px;">
+      <div class="fill-wrap">
+        <span>Question:</span>
+        <input type="text" class="fill-input" data-q="7a" placeholder="Does / Do…">
+        <span>she get up early?</span>
+      </div>
+      <div class="fill-wrap">
+        <span>Answer: Yes, she</span>
+        <input type="text" class="fill-input" data-q="7b" placeholder="do / does…">
+        <span>.</span>
+      </div>
+    </div>
+    <div class="reveal" id="r7">✅ Answers: <em>Does</em> she get up early? — Yes, she <em>does</em>.</div>
+    <span class="fb" id="fb7"></span>
+  </div>
+
+  <!-- Q8 FILL -->
+  <div class="q-card peach-border" id="q8">
+    <div class="q-num">Question 8</div>
+    <span class="q-type-tag tag-fill">Fill in</span>
+    <div class="q-text">Write the correct form. My dad ___ (mix) a smoothie every morning. He ___ (touch) the buttons on the blender very fast!</div>
+    <div style="display:flex; flex-direction:column; gap:12px; margin-top:6px;">
+      <div class="fill-wrap">
+        <span>My dad</span>
+        <input type="text" class="fill-input" data-q="8a" placeholder="(mix)">
+        <span>a smoothie.</span>
+      </div>
+      <div class="fill-wrap">
+        <span>He</span>
+        <input type="text" class="fill-input" data-q="8b" placeholder="(touch)">
+        <span>the buttons.</span>
+      </div>
+    </div>
+    <div class="reveal" id="r8">✅ Answers: <em>mixes</em> · <em>touches</em> (-x → +es; -ch → +es)</div>
+    <span class="fb" id="fb8"></span>
+  </div>
+
+  <!-- Q9 FILL -->
+  <div class="q-card peach-border" id="q9">
+    <div class="q-num">Question 9</div>
+    <span class="q-type-tag tag-fill">Fill in</span>
+    <div class="q-text">Make it negative. "I catch the bus every day." → "I ___ catch the bus every day." ·· "He gets up early." → "He ___ get up early."</div>
+    <div style="display:flex; flex-direction:column; gap:12px; margin-top:6px;">
+      <div class="fill-wrap">
+        <span>I</span>
+        <input type="text" class="fill-input" data-q="9a" placeholder="don't / doesn't">
+        <span>catch the bus.</span>
+      </div>
+      <div class="fill-wrap">
+        <span>He</span>
+        <input type="text" class="fill-input" data-q="9b" placeholder="don't / doesn't">
+        <span>get up early.</span>
+      </div>
+    </div>
+    <div class="reveal" id="r9">✅ Answers: I → <em>don't</em> · He → <em>doesn't</em></div>
+    <span class="fb" id="fb9"></span>
+  </div>
+
+  <!-- Q10 MATCHING -->
+  <div class="q-card peach-border" id="q10">
+    <div class="q-num">Question 10</div>
+    <span class="q-type-tag tag-match">Matching</span>
+    <div class="q-text">Match each subject to the correct verb form. Click a right-side word, then click the correct left-side sentence.</div>
+    <div class="match-pairs" id="matchQ10">
+      <div class="match-pair-row"><div class="match-left">I ___ breakfast.</div><div class="match-right" data-slot="0" data-answer="have">Click a word below →</div></div>
+      <div class="match-pair-row"><div class="match-left">He ___ breakfast.</div><div class="match-right" data-slot="1" data-answer="has">Click a word below →</div></div>
+      <div class="match-pair-row"><div class="match-left">They ___ the train.</div><div class="match-right" data-slot="2" data-answer="catch">Click a word below →</div></div>
+      <div class="match-pair-row"><div class="match-left">She ___ the train.</div><div class="match-right" data-slot="3" data-answer="catches">Click a word below →</div></div>
+    </div>
+    <div class="match-bank" id="bankQ10">
+      <span class="match-bank-item" data-word="have">have</span>
+      <span class="match-bank-item" data-word="has">has</span>
+      <span class="match-bank-item" data-word="catch">catch</span>
+      <span class="match-bank-item" data-word="catches">catches</span>
+    </div>
+    <div class="reveal" id="r10">✅ have · has · catch · catches</div>
+    <span class="fb" id="fb10"></span>
+  </div>
+
+  <!-- Q11 MATCHING -->
+  <div class="q-card peach-border" id="q11">
+    <div class="q-num">Question 11</div>
+    <span class="q-type-tag tag-match">Matching</span>
+    <div class="q-text">Match the question to the correct answer.</div>
+    <div class="match-pairs" id="matchQ11">
+      <div class="match-pair-row"><div class="match-left">Do you brush your teeth?</div><div class="match-right" data-slot="0" data-answer="Yes, I do.">Click a word below →</div></div>
+      <div class="match-pair-row"><div class="match-left">Does she play football?</div><div class="match-right" data-slot="1" data-answer="No, she doesn't.">Click a word below →</div></div>
+      <div class="match-pair-row"><div class="match-left">Do we get up early?</div><div class="match-right" data-slot="2" data-answer="Yes, we do.">Click a word below →</div></div>
+      <div class="match-pair-row"><div class="match-left">Does he catch the bus?</div><div class="match-right" data-slot="3" data-answer="Yes, he does.">Click a word below →</div></div>
+    </div>
+    <div class="match-bank" id="bankQ11">
+      <span class="match-bank-item" data-word="Yes, I do.">Yes, I do.</span>
+      <span class="match-bank-item" data-word="No, she doesn't.">No, she doesn't.</span>
+      <span class="match-bank-item" data-word="Yes, we do.">Yes, we do.</span>
+      <span class="match-bank-item" data-word="Yes, he does.">Yes, he does.</span>
+    </div>
+    <div class="reveal" id="r11">✅ Yes, I do. · No, she doesn't. · Yes, we do. · Yes, he does.</div>
+    <span class="fb" id="fb11"></span>
+  </div>
+
+  <!-- Q12 FILL -->
+  <div class="q-card peach-border" id="q12">
+    <div class="q-num">Question 12</div>
+    <span class="q-type-tag tag-fill">Fill in</span>
+    <div class="q-text">Write the "My Day" sentence AND the "Tom's Day" sentence for each verb. Use the correct form!</div>
+    <div style="display:flex; flex-direction:column; gap:14px; margin-top:8px;">
+      <div class="fill-wrap"><span style="min-width:80px; font-weight:700;">get up:</span><span>I</span><input type="text" class="fill-input" data-q="12a" placeholder="get up / gets up"><span>· He</span><input type="text" class="fill-input" data-q="12b" placeholder="get up / gets up"></div>
+      <div class="fill-wrap"><span style="min-width:80px; font-weight:700;">brush:</span><span>I</span><input type="text" class="fill-input" data-q="12c" placeholder="brush / brushes"><span>· She</span><input type="text" class="fill-input" data-q="12d" placeholder="brush / brushes"></div>
+    </div>
+    <div class="reveal" id="r12">✅ get up / gets up · brush / brushes</div>
+    <span class="fb" id="fb12"></span>
+  </div>
+
+  <!-- ======================= PART 2 ======================= -->
+  <div class="section-header purple">
+    <span class="sec-icon">🕐</span>
+    <div>
+      <h2>Part 2 — Telling the Time</h2>
+      <p>O'clock · Quarter past · Half past · Quarter to</p>
+    </div>
+    <span class="q-count">Q 13–22</span>
+  </div>
+
+  <!-- Q13 MC -->
+  <div class="q-card purple-border" id="q13">
+    <div class="q-num">Question 13</div>
+    <span class="q-type-tag tag-mc">Multiple Choice</span>
+    <div class="q-text">The big hand is on the <strong>6</strong>. The small hand is on the <strong>3</strong>. What time is it?</div>
+    <div class="mc-grid" data-answer="b">
+      <button class="mc-btn" data-value="a"><span class="opt-letter">A</span> Quarter to three</button>
+      <button class="mc-btn" data-value="b"><span class="opt-letter">B</span> Half past three</button>
+      <button class="mc-btn" data-value="c"><span class="opt-letter">C</span> Quarter past three</button>
+      <button class="mc-btn" data-value="d"><span class="opt-letter">D</span> Three o'clock</button>
+    </div>
+    <div class="reveal" id="r13">✅ Big hand on 6 = Half past → <em>Half past three</em> (3:30)</div>
+    <span class="fb" id="fb13"></span>
+  </div>
+
+  <!-- Q14 MC -->
+  <div class="q-card purple-border" id="q14">
+    <div class="q-num">Question 14</div>
+    <span class="q-type-tag tag-mc">Multiple Choice</span>
+    <div class="q-text">Which clock shows <strong>"Quarter to five"</strong>?</div>
+    <div class="mc-grid" data-answer="c">
+      <button class="mc-btn" data-value="a"><span class="opt-letter">A</span> 5:00</button>
+      <button class="mc-btn" data-value="b"><span class="opt-letter">B</span> 5:15</button>
+      <button class="mc-btn" data-value="c"><span class="opt-letter">C</span> 4:45</button>
+      <button class="mc-btn" data-value="d"><span class="opt-letter">D</span> 5:30</button>
+    </div>
+    <div class="reveal" id="r14">✅ Quarter to five = <em>4:45</em> (big hand on 9, 15 minutes before 5)</div>
+    <span class="fb" id="fb14"></span>
+  </div>
+
+  <!-- Q15 MC -->
+  <div class="q-card purple-border" id="q15">
+    <div class="q-num">Question 15</div>
+    <span class="q-type-tag tag-mc">Multiple Choice</span>
+    <div class="q-text">Look at the time: <strong>8:15</strong>. How do we say this?</div>
+    <div class="mc-grid" data-answer="a">
+      <button class="mc-btn" data-value="a"><span class="opt-letter">A</span> Quarter past eight</button>
+      <button class="mc-btn" data-value="b"><span class="opt-letter">B</span> Half past eight</button>
+      <button class="mc-btn" data-value="c"><span class="opt-letter">C</span> Quarter to eight</button>
+      <button class="mc-btn" data-value="d"><span class="opt-letter">D</span> Eight o'clock</button>
+    </div>
+    <div class="reveal" id="r15">✅ 8:15 → big hand on 3 → <em>Quarter past eight</em></div>
+    <span class="fb" id="fb15"></span>
+  </div>
+
+  <!-- Q16 MC -->
+  <div class="q-card purple-border" id="q16">
+    <div class="q-num">Question 16</div>
+    <span class="q-type-tag tag-mc">Multiple Choice</span>
+    <div class="q-text">"I catch the bus at <strong>half past seven</strong>." What number time is that?</div>
+    <div class="mc-grid" data-answer="d">
+      <button class="mc-btn" data-value="a"><span class="opt-letter">A</span> 7:00</button>
+      <button class="mc-btn" data-value="b"><span class="opt-letter">B</span> 7:15</button>
+      <button class="mc-btn" data-value="c"><span class="opt-letter">C</span> 7:45</button>
+      <button class="mc-btn" data-value="d"><span class="opt-letter">D</span> 7:30</button>
+    </div>
+    <div class="reveal" id="r16">✅ Half past seven = <em>7:30</em></div>
+    <span class="fb" id="fb16"></span>
+  </div>
+
+  <!-- Q17 FILL -->
+  <div class="q-card purple-border" id="q17">
+    <div class="q-num">Question 17</div>
+    <span class="q-type-tag tag-fill">Fill in</span>
+    <div class="q-text">Write the time in words.</div>
+    <div style="display:flex; flex-direction:column; gap:12px; margin-top:6px;">
+      <div class="fill-wrap"><strong style="min-width:55px;">6:00</strong> = <input type="text" class="fill-input wide" data-q="17a" placeholder="… o'clock"></div>
+      <div class="fill-wrap"><strong style="min-width:55px;">9:30</strong> = <input type="text" class="fill-input wide" data-q="17b" placeholder="half past …"></div>
+      <div class="fill-wrap"><strong style="min-width:55px;">2:15</strong> = <input type="text" class="fill-input wide" data-q="17c" placeholder="quarter past …"></div>
+      <div class="fill-wrap"><strong style="min-width:55px;">11:45</strong> = <input type="text" class="fill-input wide" data-q="17d" placeholder="quarter to …"></div>
+    </div>
+    <div class="reveal" id="r17">✅ Six o'clock · Half past nine · Quarter past two · Quarter to twelve</div>
+    <span class="fb" id="fb17"></span>
+  </div>
+
+  <!-- Q18 FILL -->
+  <div class="q-card purple-border" id="q18">
+    <div class="q-num">Question 18</div>
+    <span class="q-type-tag tag-fill">Fill in</span>
+    <div class="q-text">Write the digital time (numbers) for each.</div>
+    <div style="display:flex; flex-direction:column; gap:12px; margin-top:6px;">
+      <div class="fill-wrap"><span style="min-width:200px;">Quarter past eleven</span> = <input type="text" class="fill-input" data-q="18a" placeholder="__:__"></div>
+      <div class="fill-wrap"><span style="min-width:200px;">Half past four</span> = <input type="text" class="fill-input" data-q="18b" placeholder="__:__"></div>
+      <div class="fill-wrap"><span style="min-width:200px;">Quarter to two</span> = <input type="text" class="fill-input" data-q="18c" placeholder="__:__"></div>
+      <div class="fill-wrap"><span style="min-width:200px;">Ten o'clock</span> = <input type="text" class="fill-input" data-q="18d" placeholder="__:__"></div>
+    </div>
+    <div class="reveal" id="r18">✅ 11:15 · 4:30 · 1:45 · 10:00</div>
+    <span class="fb" id="fb18"></span>
+  </div>
+
+  <!-- Q19 FILL -->
+  <div class="q-card purple-border" id="q19">
+    <div class="q-num">Question 19</div>
+    <span class="q-type-tag tag-fill">Fill in</span>
+    <div class="q-text">Answer the question with a full sentence. "What time do you get up?" → Use <strong>half past six</strong>.</div>
+    <div class="fill-wrap" style="margin-top:8px;">
+      <input type="text" class="fill-input wide" data-q="19" placeholder="I get up at …" style="width:340px;">
+    </div>
+    <div class="reveal" id="r19">✅ I get up at half past six. (6:30)</div>
+    <span class="fb" id="fb19"></span>
+  </div>
+
+  <!-- Q20 MC -->
+  <div class="q-card purple-border" id="q20">
+    <div class="q-num">Question 20</div>
+    <span class="q-type-tag tag-mc">Multiple Choice</span>
+    <div class="q-text">Tom's routine: He gets up at 6:00. He has breakfast at 6:30. He catches the bus at 6:45. What time does Tom catch the bus?</div>
+    <div class="mc-grid" data-answer="a">
+      <button class="mc-btn" data-value="a"><span class="opt-letter">A</span> Quarter to seven</button>
+      <button class="mc-btn" data-value="b"><span class="opt-letter">B</span> Half past six</button>
+      <button class="mc-btn" data-value="c"><span class="opt-letter">C</span> Quarter past six</button>
+      <button class="mc-btn" data-value="d"><span class="opt-letter">D</span> Seven o'clock</button>
+    </div>
+    <div class="reveal" id="r20">✅ 6:45 = <em>Quarter to seven</em></div>
+    <span class="fb" id="fb20"></span>
+  </div>
+
+  <!-- Q21 MATCHING -->
+  <div class="q-card purple-border" id="q21">
+    <div class="q-num">Question 21</div>
+    <span class="q-type-tag tag-match">Matching</span>
+    <div class="q-text">Match the digital time to the words.</div>
+    <div class="match-pairs" id="matchQ21">
+      <div class="match-pair-row"><div class="match-left">3:00</div><div class="match-right" data-slot="0" data-answer="Three o'clock">Click below →</div></div>
+      <div class="match-pair-row"><div class="match-left">3:15</div><div class="match-right" data-slot="1" data-answer="Quarter past three">Click below →</div></div>
+      <div class="match-pair-row"><div class="match-left">3:30</div><div class="match-right" data-slot="2" data-answer="Half past three">Click below →</div></div>
+      <div class="match-pair-row"><div class="match-left">3:45</div><div class="match-right" data-slot="3" data-answer="Quarter to four">Click below →</div></div>
+    </div>
+    <div class="match-bank" id="bankQ21">
+      <span class="match-bank-item" data-word="Three o'clock">Three o'clock</span>
+      <span class="match-bank-item" data-word="Quarter past three">Quarter past three</span>
+      <span class="match-bank-item" data-word="Half past three">Half past three</span>
+      <span class="match-bank-item" data-word="Quarter to four">Quarter to four</span>
+    </div>
+    <div class="reveal" id="r21">✅ Three o'clock · Quarter past three · Half past three · Quarter to four</div>
+    <span class="fb" id="fb21"></span>
+  </div>
+
+  <!-- Q22 MC -->
+  <div class="q-card purple-border" id="q22">
+    <div class="q-num">Question 22</div>
+    <span class="q-type-tag tag-mc">Multiple Choice</span>
+    <div class="q-text">Which is the WRONG way to describe the big hand position?</div>
+    <div class="mc-grid" data-answer="d">
+      <button class="mc-btn" data-value="a"><span class="opt-letter">A</span> Big hand on 12 → o'clock</button>
+      <button class="mc-btn" data-value="b"><span class="opt-letter">B</span> Big hand on 3 → quarter past</button>
+      <button class="mc-btn" data-value="c"><span class="opt-letter">C</span> Big hand on 9 → quarter to</button>
+      <button class="mc-btn" data-value="d"><span class="opt-letter">D</span> Big hand on 6 → quarter past</button>
+    </div>
+    <div class="reveal" id="r22">✅ D is wrong — big hand on 6 = <em>half past</em>, not quarter past</div>
+    <span class="fb" id="fb22"></span>
+  </div>
+
+  <!-- ======================= PART 3 ======================= -->
+  <div class="section-header green">
+    <span class="sec-icon">✏️</span>
+    <div>
+      <h2>Part 3 — The /oy/ Sound: oi vs oy</h2>
+      <p>oi = middle of word · oy = end of word</p>
+    </div>
+    <span class="q-count">Q 23–30</span>
+  </div>
+
+  <!-- Q23 MC -->
+  <div class="q-card green-border" id="q23">
+    <div class="q-num">Question 23</div>
+    <span class="q-type-tag tag-mc">Multiple Choice</span>
+    <div class="q-text">Which spelling is correct for the word meaning a round piece of money?</div>
+    <div class="mc-grid" data-answer="b">
+      <button class="mc-btn" data-value="a"><span class="opt-letter">A</span> coyn</button>
+      <button class="mc-btn" data-value="b"><span class="opt-letter">B</span> coin</button>
+      <button class="mc-btn" data-value="c"><span class="opt-letter">C</span> coine</button>
+      <button class="mc-btn" data-value="d"><span class="opt-letter">D</span> koyn</button>
+    </div>
+    <div class="reveal" id="r23">✅ <em>coin</em> — the /oy/ sound is in the <strong>middle</strong> → use <strong>oi</strong></div>
+    <span class="fb" id="fb23"></span>
+  </div>
+
+  <!-- Q24 MC -->
+  <div class="q-card green-border" id="q24">
+    <div class="q-num">Question 24</div>
+    <span class="q-type-tag tag-mc">Multiple Choice</span>
+    <div class="q-text">The word ends with the /oy/ sound. Which word is spelled correctly?</div>
+    <div class="mc-grid" data-answer="c">
+      <button class="mc-btn" data-value="a"><span class="opt-letter">A</span> toi</button>
+      <button class="mc-btn" data-value="b"><span class="opt-letter">B</span> toie</button>
+      <button class="mc-btn" data-value="c"><span class="opt-letter">C</span> toy</button>
+      <button class="mc-btn" data-value="d"><span class="opt-letter">D</span> toiy</button>
+    </div>
+    <div class="reveal" id="r24">✅ <em>toy</em> — /oy/ sound at the <strong>end</strong> → use <strong>oy</strong></div>
+    <span class="fb" id="fb24"></span>
+  </div>
+
+  <!-- Q25 MC -->
+  <div class="q-card green-border" id="q25">
+    <div class="q-num">Question 25</div>
+    <span class="q-type-tag tag-mc">Multiple Choice</span>
+    <div class="q-text">Choose the correct spelling rule. When do we use <strong>oi</strong>?</div>
+    <div class="mc-grid" data-answer="b">
+      <button class="mc-btn" data-value="a"><span class="opt-letter">A</span> At the end of a word</button>
+      <button class="mc-btn" data-value="b"><span class="opt-letter">B</span> In the middle of a word</button>
+      <button class="mc-btn" data-value="c"><span class="opt-letter">C</span> Only at the start of a word</button>
+      <button class="mc-btn" data-value="d"><span class="opt-letter">D</span> Always, never oy</button>
+    </div>
+    <div class="reveal" id="r25">✅ <strong>oi</strong> goes in the <em>middle</em> of the word (coin, soil, boil)</div>
+    <span class="fb" id="fb25"></span>
+  </div>
+
+  <!-- Q26 MC -->
+  <div class="q-card green-border" id="q26">
+    <div class="q-num">Question 26</div>
+    <span class="q-type-tag tag-mc">Multiple Choice</span>
+    <div class="q-text">Which of these words uses <strong>oy</strong> correctly?</div>
+    <div class="mc-grid" data-answer="d">
+      <button class="mc-btn" data-value="a"><span class="opt-letter">A</span> boyl</button>
+      <button class="mc-btn" data-value="b"><span class="opt-letter">B</span> soyl</button>
+      <button class="mc-btn" data-value="c"><span class="opt-letter">C</span> joyn</button>
+      <button class="mc-btn" data-value="d"><span class="opt-letter">D</span> enjoy</button>
+    </div>
+    <div class="reveal" id="r26">✅ <em>enjoy</em> — the /oy/ sound is at the <strong>end</strong> → <strong>oy</strong>. The others need <strong>oi</strong>: boil, soil, join</div>
+    <span class="fb" id="fb26"></span>
+  </div>
+
+  <!-- Q27 FILL -->
+  <div class="q-card green-border" id="q27">
+    <div class="q-num">Question 27</div>
+    <span class="q-type-tag tag-fill">Fill in</span>
+    <div class="q-text">Fill in <strong>oi</strong> or <strong>oy</strong> to complete each word.</div>
+    <div style="display:flex; flex-direction:column; gap:12px; margin-top:8px;">
+      <div class="fill-wrap"><span>b</span><input type="text" class="fill-input" data-q="27a" style="width:60px;" placeholder="oi/oy"><span>l &nbsp;(to heat water)</span></div>
+      <div class="fill-wrap"><span>ann</span><input type="text" class="fill-input" data-q="27b" style="width:60px;" placeholder="oi/oy"><span>&nbsp;(to make someone happy)</span></div>
+      <div class="fill-wrap"><span>s</span><input type="text" class="fill-input" data-q="27c" style="width:60px;" placeholder="oi/oy"><span>l &nbsp;(earth / dirt)</span></div>
+      <div class="fill-wrap"><span>j</span><input type="text" class="fill-input" data-q="27d" style="width:60px;" placeholder="oi/oy"><span>n &nbsp;(to put together)</span></div>
+    </div>
+    <div class="reveal" id="r27">✅ b<strong>oi</strong>l · ann<strong>oy</strong> · s<strong>oi</strong>l · j<strong>oi</strong>n</div>
+    <span class="fb" id="fb27"></span>
+  </div>
+
+  <!-- Q28 FILL -->
+  <div class="q-card green-border" id="q28">
+    <div class="q-num">Question 28</div>
+    <span class="q-type-tag tag-fill">Fill in</span>
+    <div class="q-text">Read the sentence. Write the missing word using <strong>oi</strong> or <strong>oy</strong>.</div>
+    <div style="display:flex; flex-direction:column; gap:12px; margin-top:8px;">
+      <div class="fill-wrap"><span>The little</span><input type="text" class="fill-input" data-q="28a" placeholder="b_y / b_i?"><span>plays with his</span><input type="text" class="fill-input" data-q="28b" placeholder="t_y / t_i?"><span>.</span></div>
+      <div class="fill-wrap"><span>She puts the</span><input type="text" class="fill-input" data-q="28c" placeholder="c_in / c_yn?"><span>in the</span><input type="text" class="fill-input" data-q="28d" placeholder="s_il / s_yl?"><span>.</span></div>
+    </div>
+    <div class="reveal" id="r28">✅ <em>boy</em> · <em>toy</em> (end → oy) · <em>coin</em> · <em>soil</em> (middle → oi)</div>
+    <span class="fb" id="fb28"></span>
+  </div>
+
+  <!-- Q29 MATCHING -->
+  <div class="q-card green-border" id="q29">
+    <div class="q-num">Question 29</div>
+    <span class="q-type-tag tag-match">Matching</span>
+    <div class="q-text">Sort each word into the correct group. Click a word, then click the correct group.</div>
+    <div class="match-pairs" id="matchQ29">
+      <div class="match-pair-row"><div class="match-left" style="background:#e0f2fe; border-color:#0369a1; color:#0369a1; font-weight:800;">Group: <strong>oi</strong> words</div><div class="match-right" data-slot="0" data-answer="boil">Click below →</div></div>
+      <div class="match-pair-row"><div class="match-left" style="background:#fce7f3; border-color:#9d174d; color:#9d174d; font-weight:800;">Group: <strong>oy</strong> words</div><div class="match-right" data-slot="1" data-answer="enjoy">Click below →</div></div>
+      <div class="match-pair-row"><div class="match-left" style="background:#e0f2fe; border-color:#0369a1; color:#0369a1; font-weight:800;">Group: <strong>oi</strong> words</div><div class="match-right" data-slot="2" data-answer="join">Click below →</div></div>
+      <div class="match-pair-row"><div class="match-left" style="background:#fce7f3; border-color:#9d174d; color:#9d174d; font-weight:800;">Group: <strong>oy</strong> words</div><div class="match-right" data-slot="3" data-answer="boy">Click below →</div></div>
+    </div>
+    <div class="match-bank" id="bankQ29">
+      <span class="match-bank-item" data-word="boil">boil</span>
+      <span class="match-bank-item" data-word="enjoy">enjoy</span>
+      <span class="match-bank-item" data-word="join">join</span>
+      <span class="match-bank-item" data-word="boy">boy</span>
+    </div>
+    <div class="reveal" id="r29">✅ oi: boil, join · oy: enjoy, boy</div>
+    <span class="fb" id="fb29"></span>
+  </div>
+
+  <!-- Q30 FILL -->
+  <div class="q-card green-border" id="q30">
+    <div class="q-num">Question 30</div>
+    <span class="q-type-tag tag-fill">Fill in</span>
+    <div class="q-text">🌟 Challenge! Complete the story using the correct words from the box: <em style="color:var(--green)">boy · coin · toy · soil · enjoy · boil</em></div>
+    <div style="display:flex; flex-direction:column; gap:12px; margin-top:10px; font-size:1rem; line-height:2;">
+      <div>A little <input type="text" class="fill-input" data-q="30a" placeholder="___"> named Tom found a <input type="text" class="fill-input" data-q="30b" placeholder="___"> on the ground.</div>
+      <div>He put it in the <input type="text" class="fill-input" data-q="30c" placeholder="___"> next to his plant.</div>
+      <div>His mum said, "I will <input type="text" class="fill-input" data-q="30d" placeholder="___"> some water for tea!"</div>
+      <div>Tom plays with his favourite <input type="text" class="fill-input" data-q="30e" placeholder="___"> every day. They both <input type="text" class="fill-input" data-q="30f" placeholder="___"> it!</div>
+    </div>
+    <div class="reveal" id="r30">✅ boy · coin · soil · boil · toy · enjoy</div>
+    <span class="fb" id="fb30"></span>
+  </div>
+
+</div><!-- end wrap -->
+
+<div class="wrap">
+  <div class="panel">
+    <div class="panel-top">
+      <div class="score-display">Score: <span id="scoreText">— / 30</span></div>
+      <div class="btn-row">
+        <button class="btn-check" id="checkBtn" type="button">✅ Check answers</button>
+        <button class="btn-submit" id="submitBtn" type="button">📩 Send to teacher</button>
+      </div>
+    </div>
+    <p class="panel-note">Check as many times as you like. When ready, send your results to your teacher!</p>
+    <div class="progress-wrap">
+      <div class="progress-label" id="progressLabel">0 of 30 questions answered</div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <div class="submit-status" id="submitStatus"></div>
+  </div>
+</div>
+
+<footer>Fun English Class! — Unit 6 · Fazil English Tutoring 🌟</footer>
+
+<script>
+/* =============================================================
+   MATCHING WIDGET ENGINE
+   ============================================================= */
+let pendingWord = null;   // { word, bankEl }
+
+function initMatching(matchId, bankId) {
+  const bank  = document.getElementById(bankId);
+  const pairs = document.getElementById(matchId);
+  if (!bank || !pairs) return;
+
+  bank.addEventListener('click', (e) => {
+    const item = e.target.closest('.match-bank-item');
+    if (!item || item.classList.contains('used')) return;
+    // deselect previous
+    bank.querySelectorAll('.match-bank-item').forEach(b => b.style.outline = '');
+    pendingWord = { word: item.dataset.word, bankEl: item };
+    item.style.outline = '3px solid var(--purple)';
+  });
+
+  pairs.addEventListener('click', (e) => {
+    const slot = e.target.closest('.match-right');
+    if (!slot || !pendingWord) return;
+    if (slot.classList.contains('correct-match')) return;
+    // place word
+    slot.textContent = pendingWord.word;
+    slot.classList.add('filled');
+    slot.dataset.placed = pendingWord.word;
+    // mark bank item as used
+    pendingWord.bankEl.classList.add('used');
+    pendingWord.bankEl.style.outline = '';
+    pendingWord = null;
+    updateProgress();
+  });
+}
+
+initMatching('matchQ10', 'bankQ10');
+initMatching('matchQ11', 'bankQ11');
+initMatching('matchQ21', 'bankQ21');
+initMatching('matchQ29', 'bankQ29');
+
+/* =============================================================
+   MC CLICK
+   ============================================================= */
+document.querySelectorAll('.mc-grid').forEach(grid => {
+  grid.addEventListener('click', e => {
+    const btn = e.target.closest('.mc-btn');
+    if (!btn) return;
+    grid.querySelectorAll('.mc-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    updateProgress();
+  });
+});
+
+/* =============================================================
+   PROGRESS TRACKER
+   ============================================================= */
+function updateProgress() {
+  let answered = 0;
+
+  // MC
+  document.querySelectorAll('.mc-grid').forEach(g => {
+    if (g.querySelector('.mc-btn.selected')) answered++;
+  });
+  // Fill inputs
+  document.querySelectorAll('input.fill-input').forEach(i => {
+    if (i.value.trim()) answered++;
+  });
+  // Match slots
+  document.querySelectorAll('.match-right').forEach(s => {
+    if (s.dataset.placed) answered++;
+  });
+
+  // rough total = 30 "questions" for display
+  const pct = Math.min(100, Math.round((answered / 42) * 100)); // ~42 sub-inputs
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `${pct}% completed`;
+}
+document.querySelectorAll('input.fill-input').forEach(i => i.addEventListener('input', updateProgress));
+
+/* =============================================================
+   NORMALIZE
+   ============================================================= */
+function norm(s) {
+  return s.trim().toLowerCase().replace(/['']/g, "'").replace(/\s+/g, ' ');
+}
+
+/* =============================================================
+   CHECK ANSWERS
+   ============================================================= */
+function checkAnswers() {
+  let score = 0;
+  const results = {};  // question label → student answer
+
+  /* ---- MC questions ---- */
+  const mcMap = {
+    q1:1, q2:2, q3:3, q4:4, q5:5, q6:6,
+    q13:13, q14:14, q15:15, q16:16, q20:20, q22:22,
+    q23:23, q24:24, q25:25, q26:26
+  };
+  document.querySelectorAll('.q-card').forEach(card => {
+    const grid = card.querySelector('.mc-grid');
+    if (!grid) return;
+    const correct = grid.dataset.answer;
+    const selected = grid.querySelector('.mc-btn.selected');
+    grid.querySelectorAll('.mc-btn').forEach(b => {
+      b.classList.remove('correct','incorrect');
+      if (b.dataset.value === correct) b.classList.add('correct');
+    });
+    const qn = card.id.replace('q','Q');
+    if (selected) {
+      results[qn] = selected.textContent.trim().replace(/^[A-D]/, '').trim();
+      if (selected.dataset.value === correct) { score++; }
+      else { selected.classList.add('incorrect'); }
+    } else {
+      results[qn] = '(no answer)';
+    }
+  });
+
+  /* ---- Fill-in helpers ---- */
+  function markFill(sel, accepted, label) {
+    const el = document.querySelector(`[data-q="${sel}"]`);
+    if (!el) return false;
+    const v = norm(el.value);
+    const ok = accepted.some(a => norm(a) === v);
+    el.classList.remove('correct','incorrect');
+    el.classList.add(ok ? 'correct' : 'incorrect');
+    results[label || sel] = el.value || '(blank)';
+    return ok;
+  }
+
+  /* --- Q7 --- */
+  { let pts = 0;
+    if (markFill('7a', ['does'], 'Q7a')) pts++;
+    if (markFill('7b', ['does'], 'Q7b')) pts++;
+    if (pts === 2) score++;
+    showReveal('r7', pts === 2);
+    showFb('fb7', pts === 2); }
+
+  /* --- Q8 --- */
+  { let pts = 0;
+    if (markFill('8a', ['mixes'], 'Q8a')) pts++;
+    if (markFill('8b', ['touches'], 'Q8b')) pts++;
+    if (pts === 2) score++;
+    showReveal('r8', pts === 2);
+    showFb('fb8', pts === 2); }
+
+  /* --- Q9 --- */
+  { let pts = 0;
+    if (markFill('9a', ["don't","do not"], 'Q9a')) pts++;
+    if (markFill('9b', ["doesn't","does not"], 'Q9b')) pts++;
+    if (pts === 2) score++;
+    showReveal('r9', pts === 2);
+    showFb('fb9', pts === 2); }
+
+  /* --- Q12 --- */
+  { let pts = 0;
+    if (markFill('12a', ['get up'], 'Q12a')) pts++;
+    if (markFill('12b', ['gets up'], 'Q12b')) pts++;
+    if (markFill('12c', ['brush'], 'Q12c')) pts++;
+    if (markFill('12d', ['brushes'], 'Q12d')) pts++;
+    if (pts === 4) score++;
+    showReveal('r12', pts === 4);
+    showFb('fb12', pts === 4); }
+
+  /* --- Q17 --- */
+  { let pts = 0;
+    if (markFill('17a', ['six o\'clock','6 o\'clock'], 'Q17a')) pts++;
+    if (markFill('17b', ['half past nine','half past 9'], 'Q17b')) pts++;
+    if (markFill('17c', ['quarter past two','quarter past 2'], 'Q17c')) pts++;
+    if (markFill('17d', ['quarter to twelve','quarter to 12'], 'Q17d')) pts++;
+    if (pts === 4) score++;
+    showReveal('r17', pts === 4);
+    showFb('fb17', pts === 4); }
+
+  /* --- Q18 --- */
+  { let pts = 0;
+    if (markFill('18a', ['11:15'], 'Q18a')) pts++;
+    if (markFill('18b', ['4:30'], 'Q18b')) pts++;
+    if (markFill('18c', ['1:45'], 'Q18c')) pts++;
+    if (markFill('18d', ['10:00','10:0'], 'Q18d')) pts++;
+    if (pts === 4) score++;
+    showReveal('r18', pts === 4);
+    showFb('fb18', pts === 4); }
+
+  /* --- Q19 --- */
+  { const ok = markFill('19', ['i get up at half past six','i get up at half past 6'], 'Q19');
+    if (ok) score++;
+    showReveal('r19', ok);
+    showFb('fb19', ok); }
+
+  /* --- Q27 --- */
+  { let pts = 0;
+    if (markFill('27a', ['oi'], 'Q27a')) pts++;
+    if (markFill('27b', ['oy'], 'Q27b')) pts++;
+    if (markFill('27c', ['oi'], 'Q27c')) pts++;
+    if (markFill('27d', ['oi'], 'Q27d')) pts++;
+    if (pts === 4) score++;
+    showReveal('r27', pts === 4);
+    showFb('fb27', pts === 4); }
+
+  /* --- Q28 --- */
+  { let pts = 0;
+    if (markFill('28a', ['boy'], 'Q28a')) pts++;
+    if (markFill('28b', ['toy'], 'Q28b')) pts++;
+    if (markFill('28c', ['coin'], 'Q28c')) pts++;
+    if (markFill('28d', ['soil'], 'Q28d')) pts++;
+    if (pts === 4) score++;
+    showReveal('r28', pts === 4);
+    showFb('fb28', pts === 4); }
+
+  /* --- Q30 --- */
+  { let pts = 0;
+    if (markFill('30a', ['boy'], 'Q30a')) pts++;
+    if (markFill('30b', ['coin'], 'Q30b')) pts++;
+    if (markFill('30c', ['soil'], 'Q30c')) pts++;
+    if (markFill('30d', ['boil'], 'Q30d')) pts++;
+    if (markFill('30e', ['toy'], 'Q30e')) pts++;
+    if (markFill('30f', ['enjoy'], 'Q30f')) pts++;
+    if (pts === 6) score++;
+    showReveal('r30', pts === 6);
+    showFb('fb30', pts === 6); }
+
+  /* ---- Matching ---- */
+  function checkMatch(matchId, revId, fbId, qLabel) {
+    const slots = document.querySelectorAll(`#${matchId} .match-right`);
+    let allOk = true;
+    const placed = [];
+    slots.forEach(slot => {
+      const placed_word = slot.dataset.placed || '';
+      const answer = slot.dataset.answer;
+      slot.classList.remove('correct-match','wrong-match');
+      placed.push(`${answer}→${placed_word}`);
+      if (placed_word === answer) { slot.classList.add('correct-match'); }
+      else { slot.classList.add('wrong-match'); allOk = false; }
+    });
+    results[qLabel] = placed.join(' | ');
+    if (allOk) score++;
+    showReveal(revId, allOk);
+    showFb(fbId, allOk);
+    return allOk;
+  }
+  checkMatch('matchQ10', 'r10', 'fb10', 'Q10');
+  checkMatch('matchQ11', 'r11', 'fb11', 'Q11');
+  checkMatch('matchQ21', 'r21', 'fb21', 'Q21');
+  checkMatch('matchQ29', 'r29', 'fb29', 'Q29');
+
+  /* ---- Score display ---- */
+  const pct = Math.round((score / 30) * 100);
+  document.getElementById('scoreText').innerHTML = `<span>${score}</span> / 30 &nbsp;(${pct}%)`;
+
+  /* ---- show reveals on MC ---- */
+  document.querySelectorAll('.q-card').forEach(card => {
+    const grid = card.querySelector('.mc-grid');
+    if (!grid) return;
+    const rId = card.id.replace('q','r');
+    const fbId = card.id.replace('q','fb');
+    const selected = grid.querySelector('.mc-btn.selected');
+    const correct = grid.dataset.answer;
+    const ok = selected && selected.dataset.value === correct;
+    showReveal(rId, ok);
+    showFb(fbId, ok);
+  });
+
+  return { score, results };
+}
+
+function showReveal(id, ok) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.add('show');
+  if (ok) el.classList.add('ok-color');
+}
+function showFb(id, ok) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = ok ? '✅' : '❌';
+  el.classList.add('show');
+}
+
+document.getElementById('checkBtn').addEventListener('click', checkAnswers);
+
+/* =============================================================
+   SUBMIT TO FORMSPREE
+   ============================================================= */
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/mnjkblle";
+
+document.getElementById('submitBtn').addEventListener('click', async () => {
+  const nameEl = document.getElementById('studentName');
+  const statusEl = document.getElementById('submitStatus');
+  const submitBtn = document.getElementById('submitBtn');
+
+  if (!nameEl.value.trim()) {
+    nameEl.focus();
+    statusEl.textContent = "⚠️ Please type your name first!";
+    statusEl.className = 'submit-status show err';
+    return;
+  }
+
+  const { score, results } = checkAnswers();
+  const pct = Math.round((score / 30) * 100);
+
+  // Build a readable breakdown
+  const lines = [
+    `Student: ${nameEl.value.trim()}`,
+    `Score: ${score} / 30  (${pct}%)`,
+    `Exercise: Fun English Class Unit 6 — Daily Routines · Telling Time · oi vs oy`,
+    `Submitted: ${new Date().toLocaleString()}`,
+    '',
+    '━━━ PART 1: Grammar ━━━',
+    ...['Q1','Q2','Q3','Q4','Q5','Q6'].map(q => `${q}: ${results[q]||'—'}`),
+    `Q7: ${results['7a']||'—'} / ${results['7b']||'—'}`,
+    `Q8: ${results['8a']||'—'} / ${results['8b']||'—'}`,
+    `Q9: ${results['9a']||'—'} / ${results['9b']||'—'}`,
+    `Q10 (match): ${results['Q10']||'—'}`,
+    `Q11 (match): ${results['Q11']||'—'}`,
+    `Q12: ${results['12a']||'—'} / ${results['12b']||'—'} / ${results['12c']||'—'} / ${results['12d']||'—'}`,
+    '',
+    '━━━ PART 2: Telling Time ━━━',
+    ...['Q13','Q14','Q15','Q16'].map(q => `${q}: ${results[q]||'—'}`),
+    `Q17: ${results['17a']||'—'} / ${results['17b']||'—'} / ${results['17c']||'—'} / ${results['17d']||'—'}`,
+    `Q18: ${results['18a']||'—'} / ${results['18b']||'—'} / ${results['18c']||'—'} / ${results['18d']||'—'}`,
+    `Q19: ${results['Q19']||'—'}`,
+    `Q20: ${results['Q20']||'—'}`,
+    `Q21 (match): ${results['Q21']||'—'}`,
+    `Q22: ${results['Q22']||'—'}`,
+    '',
+    '━━━ PART 3: oi vs oy ━━━',
+    ...['Q23','Q24','Q25','Q26'].map(q => `${q}: ${results[q]||'—'}`),
+    `Q27: ${results['27a']||'—'} / ${results['27b']||'—'} / ${results['27c']||'—'} / ${results['27d']||'—'}`,
+    `Q28: ${results['28a']||'—'} / ${results['28b']||'—'} / ${results['28c']||'—'} / ${results['28d']||'—'}`,
+    `Q29 (match): ${results['Q29']||'—'}`,
+    `Q30: ${results['30a']||'—'} / ${results['30b']||'—'} / ${results['30c']||'—'} / ${results['30d']||'—'} / ${results['30e']||'—'} / ${results['30f']||'—'}`,
+  ];
+
+  const payload = {
+    studentName: nameEl.value.trim(),
+    score: `${score} / 30`,
+    percentage: `${pct}%`,
+    exercise: "Fun English Class — Unit 6",
+    fullBreakdown: lines.join('\n'),
+    _subject: `Unit 6 result: ${nameEl.value.trim()} — ${score}/30 (${pct}%)`
+  };
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Sending… 📨";
+  statusEl.className = 'submit-status show';
+  statusEl.textContent = "Sending your results to your teacher…";
+
+  try {
+    const res = await fetch(FORMSPREE_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      statusEl.textContent = `🎉 Sent! Your teacher received your score: ${score}/30 (${pct}%). Great job!`;
+      statusEl.className = 'submit-status show ok';
+      submitBtn.textContent = "Submitted ✅";
+    } else { throw new Error('fail'); }
+  } catch {
+    statusEl.textContent = "❌ Something went wrong. Check your connection and try again.";
+    statusEl.className = 'submit-status show err';
+    submitBtn.disabled = false;
+    submitBtn.textContent = "📩 Send to teacher";
+  }
+});
+</script>
+</body>
+</html>
